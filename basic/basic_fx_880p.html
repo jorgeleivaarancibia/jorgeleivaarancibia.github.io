@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BASIC estilo fx-880P en línea</title>
+<link rel="stylesheet" href="../assets/css/all.min.css">
+<link rel="stylesheet" href="../assets/css/font-raro.css">
+<link rel="stylesheet" href="../assets/css/menu.css">
+<style>
+:root{--bg:#eceae4;--fg:#1c1c1a;--pan:#fbfaf7;--bd:#cfccc3;--lcd:#bfcaa2;--lcdfg:#18200f;--btn:#1f3a5f;--btnfg:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17181a;--fg:#e8e6e0;--pan:#212326;--bd:#3a3d41;--lcd:#2c3a22;--lcdfg:#c9e8a6;--btn:#6f9bd6;--btnfg:#10161d}}
+:root[data-theme="dark"]{--bg:#17181a;--fg:#e8e6e0;--pan:#212326;--bd:#3a3d41;--lcd:#2c3a22;--lcdfg:#c9e8a6;--btn:#6f9bd6;--btnfg:#10161d}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:76px 14px 40px}
+h1{font:600 22px/1.2 Georgia,"Times New Roman",serif;margin:4px 0 4px}
+p.s{margin:0 0 14px;opacity:.75}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.g{grid-template-columns:1fr}}
+.p{background:var(--pan);border:1px solid var(--bd);border-radius:6px;padding:10px}
+label{font-weight:600;display:block;margin-bottom:6px}
+.ed textarea,#inp{width:100%;font:14px/1.45 ui-monospace,Consolas,monospace;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:4px;padding:8px}
+textarea{height:340px;resize:vertical;tab-size:2}
+#out{height:340px;overflow:auto;margin:0;background:var(--lcd);color:var(--lcdfg);border-radius:4px;padding:10px;font:15px/1.4 ui-monospace,Consolas,monospace;white-space:pre-wrap;border:2px inset var(--bd)}
+.r{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+button{font:600 14px "Segoe UI",system-ui,sans-serif;background:var(--btn);color:var(--btnfg);border:0;border-radius:4px;padding:8px 14px;cursor:pointer}
+button.o{background:transparent;color:var(--fg);border:1px solid var(--bd)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--btn);outline-offset:2px}
+#inrow{display:flex;gap:8px;margin-top:8px}
+#inrow[hidden]{display:none}
+details{margin-top:14px;font-size:14px}
+code{font-family:ui-monospace,Consolas,monospace}
+:root{--k:#8a2b9c;--f:#0b6e8f;--s:#a35a00;--n:#1a6b2e;--c:#7a7a72;--l:#8a8a80;--lb:#b3261e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k:#d9a0f0;--f:#7cc7e3;--s:#f0b36a;--n:#8fd49f;--c:#8c8f94;--l:#8c8f94;--lb:#f28b82}}
+:root[data-theme="dark"]{--k:#d9a0f0;--f:#7cc7e3;--s:#f0b36a;--n:#8fd49f;--c:#8c8f94;--l:#8c8f94;--lb:#f28b82}
+.ed{position:relative;height:340px;border:1px solid var(--bd);border-radius:4px;background:var(--bg)}
+.ed pre,.ed textarea{position:absolute;inset:0;margin:0;width:100%;height:100%;padding:8px;border:0;border-radius:4px;font:14px/20px ui-monospace,Consolas,monospace;font-variant-ligatures:none;font-kerning:none;letter-spacing:0;display:block;white-space:pre;overflow:auto;tab-size:2}
+.ed pre{pointer-events:none;overflow:hidden;color:var(--fg);padding-bottom:40px;padding-right:40px}
+.ed textarea{background:transparent;color:transparent;caret-color:var(--fg);resize:none;z-index:1}
+.tk{color:var(--k)}.tf{color:var(--f)}.ts{color:var(--s)}.tn{color:var(--n)}.tc{color:var(--c)}.tl{color:var(--l)}.tlb{color:var(--lb)}
+</style><link rel="stylesheet" href="../assets/css/basic.css"></head><body><div id="menu__" data-base="../"></div><main>
+<h1><i class="fas fa-code"></i> BASIC Casio fx-880P</h1>
+<p class="s">Pega tu programa, pulsa Ejecutar y corre en el navegador, sin instalar nada.</p>
+<div class="g">
+<div class="p"><label for="src">Programa</label>
+<div class="ed"><pre id="hl" aria-hidden="true"></pre><textarea id="src" spellcheck="false">3 Dim X$ (2) : SET F2
+5 PRINT "Traza Brocal"
+10 MODE 6 : PRINT " Datos Est"
+11 INPUT "NE=";G, "EE=";H, "CE+HI=";I
+15 CLS : PRINT "Vert 1"
+20 CLS : INPUT "NI=";A, "EI=";B, "CI=";E, "KI=";J
+25 CLS : PRINT "Vert 2"
+30 CLS : INPUT "NF=";C, "EF=";D, "CF=";F
+32 CLS : INPUT "Talud(H/V)=";K, "Ancho Corte=";L
+35 CLS : PRINT "Datos Pto"
+45 CLS : INPUT "AZ=";M, "AV=";N, "DI=";O, "HJ=";P
+50 Q = G+((O*sin N)*cos M) : R = H+((O*sin N)*sin M)
+60 S = I+(O*cos N)-P
+70 T = (D-B)/(C-A) : U = -(1/T)
+80 V = ((R-(V*Q))-(B-(T*A)))/(U-T)
+85 V = ABS V
+90 W = (T*V)+(B-(T*A))
+100 X = SQR((R-W)^2+(Q-V)^2)
+105 Y = (E-F)/SQR((A-C)^2+(B-D)^2)
+110 Z = Y*SQR((A-V)^2+(B-W)^2)-E
+115 Z = ABS Z
+116 HV = Z-S
+117 IF HV>0 THEN X1 = -X+((Z-S)*K+L) ELSE IF HV<0 THEN X1 = X+((Z+S)*K+L) ELSE X1 = 0
+125 Z1 = J+SQR((A-V)^2+(B-W)^2)
+126 SET F2 : IF HV<0 THEN K$ = "Corte" ELSE K$="Terra P" : IF HV<0 THEN X1 = -X1 ELSE X1 = X1
+130 DN = C-A : DE = D-B : IF DN=0 THEN DN = 0.00000001 : IF DE=0 THEN DE = 0.00000001
+140 A2 = ATN(DE/DN) : IF DN<0 THEN A2 = A2+200 : IF DE<0 THEN A2 = A2+400 : IF A2>400 THEN A2 = A2-400
+141 NX = A+Z1*cos A2 : EX = B+Z1*sin A2 : D1 = SQR((NX-Q)^2+(EX-R)^2) : DI = SQR((HV)^2+(D1-L)^2)
+142 A1 = SQR((A-C)^2+(B-D)^2)
+143 IF Z1>A1 THEN PRINT "Retroceda="; (Z1-A1-J)
+144 IF K>((D1-L)/ABS (HV)) THEN PRINT "Mas="; ABS (ABS (HV)*K-(D1-L)) ELSE PRINT "Menos="; ABS ((D1-L)-K*ABS (HV))
+145 PRINT K$":"; ABS (HV);
+146 X$ = INKEY$
+147 IF X$="x" THEN 45 ELSE IF X$=" " THEN 148 ELSE GOTO 146
+148 PRINT "Km Pto="; Z1, "DT=";A1, "Cota Pto=";S, "Cota Ras=";Z, "H=";HV, "Dist Eje=";D1, "DI=";SQR((HV)^2+(D1-L)^2), "TL=";((D1-L)/ABS (HV)), "NX=";Q, "EX=";R
+150 GOTO 45</textarea></div>
+<div class="r"><button id="run">Ejecutar</button><button id="stop" class="o">Detener</button></div></div>
+<div class="p"><label>Pantalla</label><pre id="out" aria-live="polite"></pre>
+<div id="inrow" hidden><input id="inp" aria-label="Entrada" autocomplete="off"><button id="ok">Enter</button></div>
+<div class="r"><button id="exe" hidden>EXE ▸ continuar</button><button id="kx" class="o">Tecla x</button><button id="kn" class="o">Tecla N</button><button id="ke" class="o">Tecla EXE</button><button id="ks" class="o">Espacio</button><button id="clr" class="o">Limpiar pantalla</button></div>
+<label style="font-weight:400;margin:8px 0 0"><input id="pz" type="checkbox" checked style="width:auto"> PRINT sin «;» final espera EXE (como la calculadora)</label></div>
+</div>
+<details class="p"><summary>Qué soporta</summary>
+<p>Líneas numeradas (o sin número), etiquetas <code>*ABC</code>, <code>PRINT</code> con <code>;</code> y <code>,</code>, <code>INPUT "texto";A,B$</code>, <code>LET</code>, <code>IF…THEN…ELSE</code>, <code>FOR/TO/STEP/NEXT</code>, <code>GOTO</code>, <code>GOSUB/RETURN</code>, <code>END/STOP</code>, <code>DIM</code>, <code>DEG/RAD/GRAD</code> (por defecto DEG), <code>MODE 4/5/6</code> (DEG/RAD/GRAD), <code>SET F n</code> (n decimales), <code>INKEY$</code>, <code>CLS</code>, <code>REM</code>.</p>
+<p>Funciones: <code>SIN COS TAN ASN ACS ATN LOG LGT LN EXP SQR ABS INT FRAC SGN RND PI RAN#</code> y de texto <code>LEN MID$ LEFT$ RIGHT$ VAL STR$ CHR$ ASC</code>. Variables numéricas y de texto (<code>A$</code>), arreglos como <code>A(3)</code> o <code>M(2,3)</code>.</p>
+<p>No incluye: <code>PRINT USING</code>, MEMO, archivos, impresora ni los programas de la biblioteca de 116 funciones. Escribe las instrucciones separadas por espacios (<code>FOR I=1 TO 5</code>). Dato por confirmar: <code>LOG</code> se toma en base 10 y <code>LN</code> natural, como en Casio; revisa que coincida con tu equipo.</p></details>
+<script>
+const el=i=>document.getElementById(i),out=el('out');
+let V,AR,prog,LN,LB,FS,GS,ang,stopF=false,inRes=null,FX=null,keyBuf='',running=false,exeRes=null,gotKey='',exeT=0;
+const put=s=>{out.textContent+=s;out.scrollTop=out.scrollHeight};
+const fmt=x=>typeof x==='string'?x:(isFinite(x)?(FX!=null?x.toFixed(FX):String(Number(x.toPrecision(10)))):'Math ERROR');
+const sp=t=>{const r=[];let c='',q=0;for(const h of t){if(h==='"')q^=1;if(h===':'&&!q){r.push(c);c=''}else c+=h}r.push(c);return r};
+const tok=s=>(s.match(/"[^"]*"?|\d*\.?\d+(?:E[+-]?\d+)?|[A-Za-z][A-Za-z0-9]*[$#]?|<>|<=|>=|[-+*\/^()=<>,;]/gi)||[]).map(t=>t[0]==='"'?t:t.toUpperCase());
+const toR=x=>ang==='DEG'?x*Math.PI/180:ang==='GRAD'?x*Math.PI/200:x;
+const frR=x=>ang==='DEG'?x*180/Math.PI:ang==='GRAD'?x*200/Math.PI:x;
+const F={SIN:x=>Math.sin(toR(x)),COS:x=>Math.cos(toR(x)),TAN:x=>Math.tan(toR(x)),ASN:x=>frR(Math.asin(x)),ACS:x=>frR(Math.acos(x)),ATN:x=>frR(Math.atan(x)),
+LOG:Math.log10,LGT:Math.log10,LN:Math.log,EXP:Math.exp,SQR:x=>{if(x<0)throw Error("Math ERROR: SQR de negativo");return Math.sqrt(x)},ABS:Math.abs,INT:Math.floor,FRAC:x=>x-Math.trunc(x),SGN:Math.sign,
+RND:(x,n=0)=>Math.round(x*10**n)/10**n,ROUND:(x,n=0)=>{const d=-n;return Math.round(x*10**d)/10**d},INPUT$:()=>{const k=gotKey;gotKey='';return k},LEN:s=>s.length,MID$:(s,a,n)=>s.substr(a-1,n??1e9),LEFT$:(s,n)=>s.slice(0,n),RIGHT$:(s,n)=>n?s.slice(-n):'',
+VAL:s=>parseFloat(s)||0,STR$:x=>fmt(x),CHR$:x=>String.fromCharCode(x),ASC:s=>s.charCodeAt(0)||0};
+const dflt=n=>n.endsWith('$')?'':0;
+function mk(str){
+const T=tok(str);let i=0;const pk=()=>T[i],nx=()=>T[i++];
+const or=()=>{let a=and();while(pk()==='OR'){nx();a=a|and()}return a};
+const and=()=>{let a=nt();while(pk()==='AND'){nx();a=a&nt()}return a};
+const nt=()=>{if(pk()==='NOT'){nx();return nt()?0:1}return cm()};
+const cm=()=>{let a=ad();for(;;){const o=pk();if(!['=','<>','<','>','<=','>='].includes(o))return a;nx();const b=ad();a=(o==='='?a==b:o==='<>'?a!=b:o==='<'?a<b:o==='>'?a>b:o==='<='?a<=b:a>=b)?1:0}};
+const ad=()=>{let a=ml();for(;;){const o=pk();if(o!=='+'&&o!=='-')return a;nx();const b=ml();a=o==='+'?a+b:a-b}};
+const ml=()=>{let a=un();for(;;){const o=pk();if(o!=='*'&&o!=='/')return a;nx();const b=un();if(o==='/'&&b===0)throw Error("Math ERROR: división por cero");a=o==='*'?a*b:a/b}};
+const un=()=>{if(pk()==='-'){nx();return -un()}if(pk()==='+'){nx();return un()}return pw()};
+const pw=()=>{const b=at();if(pk()==='^'){nx();return Math.pow(b,un())}return b};
+const at=()=>{const t=nx();if(t===undefined)throw Error("Expresión incompleta");
+if(t[0]==='"')return t.replace(/^"|"$/g,'');
+if(/^[\d.]/.test(t))return parseFloat(t);
+if(t==='('){const v=or();if(nx()!==')')throw Error("Falta )");return v}
+if(t==='PI')return Math.PI;if(t==='RAN#')return Math.random();if(t==='INKEY$'){const k=keyBuf;keyBuf='';return k}
+if(/^[A-Z]/.test(t)){
+if(pk()==='('){nx();const a=[or()];while(pk()===','){nx();a.push(or())}if(nx()!==')')throw Error("Falta )");
+if(F[t])return F[t](...a);return AR[t]?.[a.join(',')]??dflt(t)}
+if(F[t])return F[t](un());
+return V[t]??dflt(t)}
+throw Error("Símbolo inesperado: "+t)};
+return{e:or,pk,nx,done:()=>i>=T.length}}
+const ev=s=>mk(s).e();
+const evL=s=>{const p=mk(s),l=[p.e()];while(p.pk()===','){p.nx();l.push(p.e())}return l};
+const tgt=a=>{a=a.trim();if(a==='#0')return 0;let k;if(/^\d+$/.test(a))k=LN[+a];else if(a[0]==='*')k=LB[a.slice(1).trim().toUpperCase()];else k=LN[ev(a)];
+if(k===undefined)throw Error("Destino inexistente: "+a);return k};
+const ask=p=>new Promise(r=>{put(p+' ');el('inrow').hidden=false;const i=el('inp');i.value='';i.focus();inRes=v=>{el('inrow').hidden=true;inRes=null;put(v+'\n');r(v)}});
+const waitExe=()=>new Promise(r=>{exeT=Date.now();el('exe').hidden=false;el('exe').focus();exeRes=()=>{el('exe').hidden=true;exeRes=null;r()}});
+async function ex(s,pc){
+s=s.trim();if(!s||s[0]==="'")return;
+if(/INKEY\$/i.test(s))await new Promise(r=>setTimeout(r,15));
+if(/INPUT\$/i.test(s)){keyBuf='';while(!keyBuf&&!stopF)await new Promise(r=>setTimeout(r,20));gotKey=keyBuf;keyBuf=''}
+const m=s.match(/^([A-Za-z]+)\s*(.*)$/s),k=m?m[1].toUpperCase():'',a=m?m[2]:'';
+switch(k){
+case'REM':return;
+case'PRINT':case'LPRINT':{if(/^USING\b/i.test(a))throw Error("PRINT USING no está soportado");
+const p=mk(a);let o='',nl=true;while(!p.done()){const t=p.pk();if(t===';'){p.nx();nl=false;continue}if(t===','){p.nx();o+='\t';nl=false;continue}if(t==='TAB'){p.nx();p.nx();const w=p.e();p.nx();const cur=(out.textContent.slice(out.textContent.lastIndexOf('\n')+1)+o).split('\n').pop().length;o+=' '.repeat(Math.max(0,w-cur));nl=true;continue}o+=fmt(p.e());nl=true}
+put(o+(nl?'\n':''));if(nl&&el('pz').checked){await waitExe();if(stopF)return -1}return}
+case'INPUT':{for(const m of a.matchAll(/(?:"([^"]*)"\s*[;,]\s*)?([A-Za-z][A-Za-z0-9]*\$?)/g)){const n=m[2].toUpperCase();
+for(;;){const v=await ask(m[1]??'?');if(stopF)return -1;
+if(!v.trim()){if(V[n]!==undefined&&V[n]!==0&&V[n]!=='')break;put('Dato inválido, intenta otra vez\n');continue}
+try{V[n]=n.endsWith('$')?v:ev(v);break}catch(e){put('Dato inválido, intenta otra vez\n')}}}return}
+case'IF':{const mm=a.match(/^(.*?)\bTHEN\b(.*)$/is);if(!mm)throw Error("IF sin THEN");
+const c=ev(mm[1]),rest=mm[2],ei=rest.search(/\bELSE\b/i);
+const br=(c?(ei<0?rest:rest.slice(0,ei)):(ei<0?'':rest.slice(ei+4))).trim();if(!br)return;
+if(/^(\d+|\*.*)$/.test(br))return tgt(br);
+for(const x of sp(br)){const r=await ex(x,pc);if(r!==undefined)return r}return}
+case'GOTO':return tgt(a);
+case'GOSUB':GS.push(pc+1);return tgt(a);
+case'RETURN':if(!GS.length)throw Error("RETURN sin GOSUB");return GS.pop();
+case'END':case'STOP':return -1;
+case'FOR':{const f=a.match(/^([A-Za-z][A-Za-z0-9]*)\s*=\s*(.+?)\s+TO\s+(.+?)(?:\s+STEP\s+(.+))?$/is);if(!f)throw Error("FOR mal formado");
+const v=f[1].toUpperCase();V[v]=ev(f[2]);FS.push({v,end:ev(f[3]),step:f[4]?ev(f[4]):1,pc});return}
+case'NEXT':{const n=a.trim().toUpperCase();while(FS.length&&n&&FS[FS.length-1].v!==n)FS.pop();
+const f=FS[FS.length-1];if(!f)throw Error("NEXT sin FOR");V[f.v]+=f.step;
+if(f.step>=0?V[f.v]<=f.end:V[f.v]>=f.end)return f.pc+1;FS.pop();return}
+case'DEG':case'RAD':case'GRAD':ang=k;return;
+case'SET':{const f=a.trim().toUpperCase().match(/^([FEN])\s*(\d*)/);if(f)FX=(f[1]==='F'&&f[2]!=='')?+f[2]:null;return}
+case'ON':{const o=a.match(/^(.+?)\s+(GOTO|GOSUB)\s+(.*)$/is);if(!o)throw Error("ON mal formado");const i=Math.trunc(ev(o[1])),L=o[3].split(',');if(i<1||i>L.length)return;const t=L[i-1].trim();if(t[0]==='#'&&t!=='#0')throw Error("Salto a otro programa ("+t+") no soportado");if(o[2].toUpperCase()==='GOSUB')GS.push(pc+1);return tgt(t)}
+case'ANGLE':{const n=+a;if(n===0)ang='DEG';else if(n===1)ang='RAD';else if(n===2)ang='GRAD';return}
+case'MODE':{const n=+a;if(n===4)ang='DEG';else if(n===5)ang='RAD';else if(n===6)ang='GRAD';return}
+case'CLS':out.textContent='';return;
+case'DIM':case'ERASE':case'CLEAR':case'VAC':case'BEEP':case'WAIT':case'PAUSE':case'CSR':case'LOCATE':return;
+}
+const q=s.match(/^(?:LET\s+)?([A-Za-z][A-Za-z0-9]*\$?)\s*(?:\(([^=]*)\))?\s*=(.*)$/is);
+if(!q)throw Error("Instrucción no soportada: "+s);
+const n=q[1].toUpperCase(),val=ev(q[3]);
+if(q[2]!=null)(AR[n]??={})[evL(q[2]).join(',')]=val;else V[n]=val}
+function build(src){prog=[];LN={};LB={};const L=src.split(/\r?\n/).map(l=>l.trim()).filter(Boolean),num=L.every(l=>/^\d+/.test(l));
+const R=L.map((l,k)=>{const m=l.match(/^(\d+)\s*(.*)$/);return num?{n:+m[1],t:m[2]}:{n:(k+1)*10,t:l}});
+if(num)R.sort((a,b)=>a.n-b.n);
+R.forEach(r=>{LN[r.n]=prog.length;const parts=sp(r.t),o=[];
+for(let k=0;k<parts.length;k++){const p=parts[k].trim();if(/^IF\b/i.test(p)){o.push(parts.slice(k).join(':'));break}o.push(p)}
+o.forEach(p=>{const lm=p.match(/^\*\s*([A-Za-z0-9]+)\s*(.*)$/s);if(lm){LB[lm[1].toUpperCase()]=prog.length;p=lm[2]}prog.push({n:r.n,t:p})})})}
+async function go(){
+stopF=true;if(inRes)inRes('');if(exeRes)exeRes();await new Promise(r=>setTimeout(r,30));
+stopF=false;V={};AR={};FS=[];GS=[];ang='DEG';FX=null;keyBuf='';running=true;out.textContent='';let pc=0,n=0;
+try{build(el('src').value);
+while(pc>=0&&pc<prog.length&&!stopF){try{const r=await ex(prog[pc].t,pc);pc=r===undefined?pc+1:r}
+catch(e){put('\n[Error, línea '+prog[pc].n+'] '+e.message+'\n');return}
+if(++n%3000===0)await new Promise(r=>setTimeout(r))}
+put(stopF?'\n[Detenido]\n':'\n[Fin]\n')}catch(e){put('\n[Error] '+e.message+'\n')}finally{running=false}}
+el('run').onclick=go;
+el('stop').onclick=()=>{stopF=true;if(inRes)inRes('');if(exeRes)exeRes()};
+el('clr').onclick=()=>{out.textContent=''};
+const send=()=>{if(inRes)inRes(el('inp').value)};
+el('ok').onclick=send;el('inp').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();send()}};
+el('exe').onclick=()=>{if(exeRes&&Date.now()-exeT>200)exeRes()};
+const ta=el('src'),hl=el('hl'),sync=()=>{hl.scrollTop=ta.scrollTop;hl.scrollLeft=ta.scrollLeft};
+const RX=/("[^"]*?(?:"|$))|((?<![A-Za-z0-9$])REM(?![A-Za-z0-9$#]).*|'.*)|(^ *[0-9]+)|((?<=^ *(?:[0-9]+ *)?|: *|(?:GOTO|GOSUB|THEN|ELSE) +)[*][A-Za-z0-9]+)|((?<![A-Za-z0-9$])(?:PRINT|LPRINT|INPUT|LET|IF|THEN|ELSE|FOR|TO|STEP|NEXT|GOTO|GOSUB|RETURN|END|STOP|DIM|DEG|RAD|GRAD|CLS|MODE|SET|AND|OR|NOT|USING|ERASE|CLEAR|VAC|BEEP|WAIT|PAUSE|ANGLE|ON)(?![A-Za-z0-9$#]))|((?<![A-Za-z0-9$])(?:SIN|COS|TAN|ASN|ACS|ATN|LOG|LGT|LN|EXP|SQR|ABS|INT|FRAC|SGN|RND|LEN|MID[$]|LEFT[$]|RIGHT[$]|VAL|STR[$]|CHR[$]|ASC|INKEY[$]|PI|RAN#|ROUND|TAB|INPUT[$])(?![A-Za-z0-9$#]))|((?<![A-Za-z0-9$])[0-9]+[.]?[0-9]*)/gim;
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'),CL=['s','c','l','lb','k','f','n'];
+function paint(){hl.innerHTML=esc(ta.value).replace(RX,(m,...g)=>'<span class="t'+CL[g.findIndex(x=>x!==undefined)]+'">'+m+'</span>')+'\n';sync()}
+ta.addEventListener('input',paint);ta.addEventListener('scroll',sync);paint();
+el('kx').onclick=()=>{keyBuf='x'};el('kn').onclick=()=>{keyBuf='N'};el('ke').onclick=()=>{keyBuf='\r'};el('ks').onclick=()=>{keyBuf=' '};
+document.addEventListener('keydown',e=>{if(e.repeat)return;if(exeRes&&e.key==='Enter'){e.preventDefault();if(Date.now()-exeT>200)exeRes();return}
+if(running&&!/^(INPUT|TEXTAREA)$/.test(e.target.tagName)&&(e.key.length===1||e.key==='Enter')){keyBuf=e.key==='Enter'?'\r':e.key;e.preventDefault()}});
+</script></main><script src="../assets/js/jquery.min.js"></script><script src="../assets/js/menu.js"></script></body></html>

@@ -1,14 +1,16 @@
 <!DOCTYPE HTML>
-<html>
+<html lang="es">
 	<head>
-		<title>P7</title>
+		<title>P7 - Topografía</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="service-worker" content="serviceWorker.js" />
 		<!--[if lte IE 8]><script src="assets/js/ie/html5shiv.js"></script><![endif]-->
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<!--[if lte IE 9]><link rel="stylesheet" href="assets/css/ie9.css" /><![endif]-->
 		<link rel="manifest" href="manifest.json" />
 		<script src="assets/js/jquery.min.js"></script>
+		<script src="assets/js/menu.js"></script>
 		<script src="assets/js/bridge.js"></script>
 		<!-- Scripts -->
 		<script src="assets/js/skel.min.js"></script>
@@ -17,49 +19,7 @@
 		<script src="assets/js/main.js"></script>
 	</head>
 	<body>
-		<div id="menu__"></div>
-			<div class="menu-wrap">
-				<input type="checkbox" class="toggler">
-				<div class="hamburger"><div></div></div>
-				<div class="menu">
-				  <div>
-					<div>
-					  <ul>
-						<li>
-							<a href="azimut/azimut.html">
-								<i class="fas fa-map-marker-alt"></i>
-								Azimut Distancia
-							</a>
-						</li>
-						<li>
-							<a href="coordenada/coordenadaPunto.html">
-								<i class="fas fa-map-marked-alt"></i>
-								Coordenada de un punto
-							</a>
-						</li>
-						<li>
-							<a href="recta/interseccionRectas.html">
-								<i class="fas fa-chart-line"></i>
-								Intersecci&oacute;n de Rectas
-							</a>
-						</li>
-						<li>
-							<a href="templado/templado.html">
-								<i class="fas fa-layer-group"></i>
-								Templado
-							</a>
-						</li>
-						<li>
-							<a href="tunel/tunel.html">
-								<i class="fas fa-code-branch"></i>
-								Tunel Intel Cloto
-							</a>
-						</li>
-					  </ul>
-					</div>
-				  </div>
-				</div>
-			  </div>
+		<div id="menu__" data-base=""></div>
 		<!-- Banner -->
 			<section id="banner">
 				<h2><strong>P7</strong></h2>
@@ -76,29 +36,34 @@
 					</header>
 					<div class="features">
 						<div class="feature">
-							<a href="azimut/azimut.html"><i class="fas fa-map-marker-alt"></i></a>
+							<a href="azimut/azimut.html" aria-label="Abrir calculadora de azimut y distancia"><i class="fas fa-map-marker-alt"></i></a>
 							<h3>Azimut y Distancia</h3>
-							<p>Resumen de azimut</p>
+							<p>Calcula el azimut y la distancia entre dos puntos a partir de sus coordenadas.</p>
 						</div>
 						<div class="feature">
-							<a href="coordenada/coordenadaPunto.html"><i class="fas fa-map-marked-alt"></i></a>
+							<a href="coordenada/coordenadaPunto.html" aria-label="Abrir calculadora de coordenadas de un punto"><i class="fas fa-map-marked-alt"></i></a>
 							<h3>Coordenada de un punto</h3>
-							<p>Sed tempus feugiat adipiscing nisl cursus aliquam dolore.</p>
+							<p>Obtiene norte, este y cota de un punto desde una estación, azimut, ángulo vertical y distancia.</p>
 						</div>
 						<div class="feature">
-							<a href="recta/interseccionRectas.html"><i class="fas fa-chart-line"></i></a>
+							<a href="recta/interseccionRectas.html" aria-label="Abrir calculadora de intersección de rectas"><i class="fas fa-chart-line"></i></a>
 							<h3>Intersecci&oacute;n de Rectas</h3>
-							<p>Sed tempus feugiat adipiscing nisl cursus aliquam dolore.</p>
+							<p>Encuentra el punto de intersección de dos rectas definidas por un punto y un azimut.</p>
 						</div>
 						<div class="feature">
-							<a href="templado/templado.html"><i class="fas fa-layer-group"></i></a>
+							<a href="templado/templado.html" aria-label="Abrir calculadora de templado"><i class="fas fa-layer-group"></i></a>
 							<h3>Templado</h3>
-							<p>Sed tempus feugiat adipiscing nisl cursus aliquam dolore.</p>
+							<p>Calcula gama, vano, catenaria, flecha corregida y correcciones por temperatura en tendido de cables.</p>
 						</div>
 						<div class="feature">
-							<a href="tunel/tunel.html"><i class="fas fa-code-branch"></i></a>
-							<h3>Tunel Intel Cloto</h3>
-							<p>Sed tempus feugiat adipiscing nisl cursus aliquam dolore.</p>
+							<a href="tunel/tunel.html" aria-label="Abrir calculadora de túnel"><i class="fas fa-code-branch"></i></a>
+							<h3>T&uacute;nel Inter Cloto</h3>
+							<p>Determina el progresiva (KM) y la distancia al eje de un punto respecto a una alineación.</p>
+						</div>
+						<div class="feature">
+							<a href="basic/basic_fx_880p.html" aria-label="Abrir intérprete BASIC fx-880P"><i class="fas fa-code"></i></a>
+							<h3>BASIC fx-880P</h3>
+							<p>Intérprete de BASIC estilo Casio fx-850P/fx-880P para ejecutar programas de topografía en el navegador.</p>
 						</div>
 					</div>
 				</div>
@@ -107,7 +72,7 @@
 		<!-- Footer -->
 			<footer id="footer">
 				<div class="copyright">
-					&copy; Untitled. Design: <a href="http://templated.co/">TEMPLATED</a>.
+					&copy; P7. Dise&ntilde;o: <a href="https://templated.co/">TEMPLATED</a>.
 				</div>
 			</footer>
 	</body>

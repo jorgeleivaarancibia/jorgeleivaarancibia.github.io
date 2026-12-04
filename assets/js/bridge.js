@@ -10,12 +10,56 @@ $(document).ready(function() {
 
 if ("serviceWorker" in navigator) {
     window.addEventListener("load", function() {
-      navigator.serviceWorker
-        .register("/serviceWorker.js")
-        .then(res => console.log("service worker registered"))
-        .catch(err => console.log("service worker not registered", err))
-    })
-  }
+        var rutaServiceWorker = $('meta[name="service-worker"]').attr("content") || "serviceWorker.js";
+        navigator.serviceWorker
+            .register(rutaServiceWorker)
+            .catch(function(error) {
+                console.log("service worker not registered", error);
+            });
+    });
+}
+
+function camposValidos(ids, rangos) {
+    var valido = true;
+    var mensaje = '';
+    $.each(ids, function(indice, id) {
+        var valor = $("#" + id).val();
+        var numero = Number(valor);
+        if (valor === undefined || $.trim(String(valor)) === '' || !isFinite(numero)) {
+            valido = false;
+            mensaje = 'Ingrese valores numéricos válidos en todos los campos.';
+            return false;
+        }
+    });
+    if (valido && rangos) {
+        $.each(rangos, function(id, limite) {
+            var valor = Number($("#" + id).val());
+            if (valor < limite[0] || valor > limite[1]) {
+                valido = false;
+                mensaje = id.toUpperCase() + ' debe estar entre ' + limite[0] + ' y ' + limite[1] + '.';
+                return false;
+            }
+        });
+    }
+    if (!valido) {
+        mostrarError(mensaje);
+    }
+    return valido;
+}
+
+function mostrarError(mensaje) {
+    var $error = $("#mensajeError");
+    if ($error.length === 0) {
+        $error = $('<div id="mensajeError" class="mensaje-error" role="alert"></div>');
+        $("form").first().before($error);
+    }
+    $error.text(mensaje).removeClass("hide");
+    scrollA("mensajeError");
+}
+
+function limpiarError() {
+    $("#mensajeError").addClass("hide").text("");
+}
 
 var parametrosAzimut = {
     N1: 0,
@@ -36,7 +80,7 @@ var parametrosInterseccionRecta = {
     este: 0,
     norte: 0,
     diferenciaPunto1: 0,
-    difirenciaPunto2: 0,
+    diferenciaPunto2: 0,
     mensaje: ''
 };
 
@@ -105,90 +149,50 @@ var parametrosTemplado = {
 
 };
 
-function calculo() {
-    alert("xd");
-    var objeto = '{"valor1": 2, "valor2": 3}';
-    var data = Android.calcular(objeto);
-    alert(data);
-    var json = JSON.parse(data);
-    alert(json.resultado);
-}
-
 function calculoAzimut() {
-    var n1 = $("#n1").val();
-    var e1 = $("#e1").val();
-    var n2 = $("#n2").val();
-    var e2 = $("#e2").val();
-    if (n1 != undefined && n1 != '' 
-        && e1 != undefined && e1 != '' 
-        && n2 != undefined && n2 != ''
-        && e2 != undefined && e2 != '') {
-        /*var objeto = '{"n1":' + n1 + ', "e1":' + e1 + ', "n2":' + n2 + ', "e2":' + e2 + '}';
-        var respuesta = Android.calculoAzimut(objeto);
-        var json = JSON.parse(respuesta);
-        var resultadoP1 = json.p1;
-        var resultadoDistancia = json.distancia;*/
-        parametrosAzimut.N1 = Number(n1);
-        parametrosAzimut.E1 = Number(e1);
-        parametrosAzimut.N2 = Number(n2);
-        parametrosAzimut.E2 = Number(e2);
-        resultadoAzimut();
-        $("#resultadoAzP1P2").text(parametrosAzimut.azimut);
-        $("#resultadoDistancia").text(parametrosAzimut.distancia);
-        guardarSesion();
-        scrollA('resultadoAzimut');
-    } else {
+    limpiarError();
+    if (!camposValidos(["n1", "e1", "n2", "e2"])) {
         return false;
     }
+    parametrosAzimut.N1 = Number($("#n1").val());
+    parametrosAzimut.E1 = Number($("#e1").val());
+    parametrosAzimut.N2 = Number($("#n2").val());
+    parametrosAzimut.E2 = Number($("#e2").val());
+    resultadoAzimut();
+    $("#resultadoAzP1P2").text(parametrosAzimut.azimut);
+    $("#resultadoDistancia").text(parametrosAzimut.distancia);
+    guardarSesion();
+    scrollA('resultadoAzimut');
 }
 
 function calculoRecta() {
-    var n1 = $("#n1").val();
-    var e1 = $("#e1").val();
-    var az1 = $("#az1").val();
-    var n2 = $("#n2").val();
-    var e2 = $("#e2").val();
-    var az2 = $("#az2").val();
-    if (n1 != undefined && n1 != '' 
-        && e1 != undefined && e1 != '' 
-        && az1 != undefined && az1 != '' 
-        && n2 != undefined && n2 != '' 
-        && e2 != undefined && e2 != '' 
-        && az2 != undefined && az2 != '') {
-        /*var objeto = '{"n1":' + n1 + ', "e1":' + e1 + ', "az1":' + az1 + ', "n2":' + n2 + ', "e2":' + e2 + ', "az2":' + az2 + '}';
-        var respuesta = Android.calculoRecta(objeto);
-        var json = JSON.parse(respuesta);
-        var mensaje = json.mensaje;*/
-        parametrosInterseccionRecta.n1 = Number(n1);
-        parametrosInterseccionRecta.e1 = Number(e1);
-        parametrosInterseccionRecta.az1 = Number(az1);
-        parametrosInterseccionRecta.n2 = Number(n2);
-        parametrosInterseccionRecta.e2 = Number(e2);
-        parametrosInterseccionRecta.az2 = Number(az2);
-        parametrosInterseccionRecta.mensaje = '';
-        resultadoInterseccionDeRecta();
-        if (parametrosInterseccionRecta.mensaje != '') {
-            $("#resultadoNo").removeClass("hide");
-            $("#resultadoInterseccionRecta").addClass("hide");
-            $("#resultadoMensaje").text(parametrosInterseccionRecta.mensaje);
-            scrollA('resultadoNo');
-        } else {
-            $("#resultadoInterseccionRecta").removeClass("hide");
-            $("#resultadoNo").addClass("hide");
-            var n = parametrosInterseccionRecta.norte;
-            var e = parametrosInterseccionRecta.este;
-            var dhp1 = parametrosInterseccionRecta.diferenciaPunto1;
-            var dhp2 = parametrosInterseccionRecta.difirenciaPunto2;
-            $("#resultadoN").text(n);
-            $("#resultadoE").text(e);
-            $("#resultadoD1").text(dhp1);
-            $("#resultadoD2").text(dhp2);
-            scrollA('resultadoInterseccionRecta');
-        }
-        guardarSesion();
-    } else {
+    limpiarError();
+    if (!camposValidos(["n1", "e1", "az1", "n2", "e2", "az2"], { az1: [0, 400], az2: [0, 400] })) {
         return false;
     }
+    parametrosInterseccionRecta.n1 = Number($("#n1").val());
+    parametrosInterseccionRecta.e1 = Number($("#e1").val());
+    parametrosInterseccionRecta.az1 = Number($("#az1").val());
+    parametrosInterseccionRecta.n2 = Number($("#n2").val());
+    parametrosInterseccionRecta.e2 = Number($("#e2").val());
+    parametrosInterseccionRecta.az2 = Number($("#az2").val());
+    parametrosInterseccionRecta.mensaje = '';
+    resultadoInterseccionDeRecta();
+    if (parametrosInterseccionRecta.mensaje != '') {
+        $("#resultadoNo").removeClass("hide");
+        $("#resultadoInterseccionRecta").addClass("hide");
+        $("#resultadoMensaje").text(parametrosInterseccionRecta.mensaje);
+        scrollA('resultadoNo');
+    } else {
+        $("#resultadoInterseccionRecta").removeClass("hide");
+        $("#resultadoNo").addClass("hide");
+        $("#resultadoN").text(parametrosInterseccionRecta.norte);
+        $("#resultadoE").text(parametrosInterseccionRecta.este);
+        $("#resultadoD1").text(parametrosInterseccionRecta.diferenciaPunto1);
+        $("#resultadoD2").text(parametrosInterseccionRecta.diferenciaPunto2);
+        scrollA('resultadoInterseccionRecta');
+    }
+    guardarSesion();
 }
 
 function desplegarCalculoCota() {
@@ -204,201 +208,98 @@ function desplegarCalculoCota() {
 }
 
 function calculoCoordenada() {
-    var nest = $("#nest").val();
-    var eest = $("#eest").val();
-    var az = $("#az").val();
-    var vz = $("#vz").val();
-    var di = $("#di").val();
-    var cest = 0;
-    var hi = 0;
-    var hj = 0;
-    var objeto;
-
+    limpiarError();
+    var ids = ["nest", "eest", "az", "vz", "di"];
     if ($("#ccota").is(":checked")) {
-        cest = $("#cest").val();
-        hi = $("#hi").val();
-        hj = $("#hj").val();
-        if (nest != undefined && nest != '' 
-            && eest != undefined && eest != '' 
-            && az != undefined && az != '' 
-            && vz != undefined && vz != '' 
-            && di != undefined && di != ''
-            && cest != undefined && cest != '' 
-            && hi != undefined && hi != '' 
-            && hj != undefined && hj != '') {
-        } else {
-            return false;
-        }
-    } else {
-        if (nest != undefined && nest != '' 
-            && eest != undefined && eest != '' 
-            && az != undefined && az != '' 
-            && vz != undefined && vz != '' 
-            && di != undefined && di != '') {
-        }  else {
-            return false;
-        }
+        ids = ids.concat(["cest", "hi", "hj"]);
     }
-    /*objeto = '{"nest":' + nest + ', "eest":' + eest + ', "az":' + az + ', "vz":' + vz + ', "di":' + di;
-    if ($("#ccota").is(":checked")) {
-        objeto += ', "ccota": true, "cest":' + cest + ', "hi":' + hi + ', "hj":' + hj;
-    } else {
-        objeto += ', "ccota": false';
+    if (!camposValidos(ids, { az: [0, 400] })) {
+        return false;
     }
-    objeto += '}';*/
-    parametrosCoordenadaPunto.nn = Number(nest);
-    parametrosCoordenadaPunto.ee = Number(eest);
-    parametrosCoordenadaPunto.az = Number(az);
-    parametrosCoordenadaPunto.vz = Number(vz);
-    parametrosCoordenadaPunto.di = Number(di);
-    parametrosCoordenadaPunto.cc = Number(cest);
-    parametrosCoordenadaPunto.hi = Number(hi);
-    parametrosCoordenadaPunto.hj = Number(hj);
+    parametrosCoordenadaPunto.cota = $("#ccota").is(":checked");
+    parametrosCoordenadaPunto.nn = Number($("#nest").val());
+    parametrosCoordenadaPunto.ee = Number($("#eest").val());
+    parametrosCoordenadaPunto.az = Number($("#az").val());
+    parametrosCoordenadaPunto.vz = Number($("#vz").val());
+    parametrosCoordenadaPunto.di = Number($("#di").val());
+    parametrosCoordenadaPunto.cc = parametrosCoordenadaPunto.cota ? Number($("#cest").val()) : 0;
+    parametrosCoordenadaPunto.hi = parametrosCoordenadaPunto.cota ? Number($("#hi").val()) : 0;
+    parametrosCoordenadaPunto.hj = parametrosCoordenadaPunto.cota ? Number($("#hj").val()) : 0;
 
     resultadoCoordenadaPunto();
 
-
-    /*var respuesta = Android.calculoCoordenada(objeto);
-    var json = JSON.parse(respuesta);*/
-
-    var resultadoN = parametrosCoordenadaPunto.n;
-    var resultadoE = parametrosCoordenadaPunto.e;
-    $("#resultadoN").text(resultadoN);
-    $("#resultadoE").text(resultadoE);
-    if ($("#ccota").is(":checked")) {
-        var resultadoCota = parametrosCoordenadaPunto.c;
-        $("#resultadoCota").text(resultadoCota);
+    $("#resultadoN").text(parametrosCoordenadaPunto.n);
+    $("#resultadoE").text(parametrosCoordenadaPunto.e);
+    if (parametrosCoordenadaPunto.cota) {
+        $("#resultadoCota").text(parametrosCoordenadaPunto.c);
         $("#tr_cota").removeClass("hide");
-        parametrosCoordenadaPunto.cota = true;
     } else {
         $("#tr_cota").addClass("hide");
-        parametrosCoordenadaPunto.cota = false;
     }
     scrollA('resultadoCoordenada');
     guardarSesion();
 }
 
 function calculoTemplado() {
-    var cest = $("#cest").val();
-    var ap1 = $("#ap1").val();
-    var ap2 = $("#ap2").val();
-    var act1 = $("#act1").val();
-    var dht1 = $("#dht1").val();
-    var avt1 = $("#avt1").val();
-    var aht2 = $("#aht2").val();
-    var dht2 = $("#dht2").val();
-    var avt2 = $("#avt2").val();
-    var vt = $("#vt").val();
-
-    if (cest != undefined && cest != '' 
-        && ap1 != undefined && ap1 != '' 
-        && ap2 != undefined && ap2 != '' 
-        && act1 != undefined && act1 != '' 
-        && dht1 != undefined && dht1 != '' 
-        && avt1 != undefined && avt1 != '' 
-        && dht2 != undefined && dht2 != '' 
-        && avt2 != undefined && avt2 != '' 
-        && vt != undefined && vt != '') {
-
-        /*var objeto = '{"cest":' + cest + ', "ap1":' + ap1 + ', "ap2":' + ap2 + ', "act1":' + act1 + ', "dht1":' + dht1 + ', "avt1":' + avt1 
-            + ', "aht2":' + aht2 + ', "dht2":' + dht2 + ', "avt2":' + avt2 + ', "vt":' + vt + '}';
-        var respuesta = Android.calculoTemplado(objeto);
-        var json = JSON.parse(respuesta);*/
-        parametrosTemplado.ce = Number(cest);
-        parametrosTemplado.hp1 = Number(ap1);
-        parametrosTemplado.hp2 = Number(ap2);
-        parametrosTemplado.aht1 = Number(act1);
-        parametrosTemplado.dht1 = Number(dht1);
-        parametrosTemplado.avt1 = Number(avt1);
-        parametrosTemplado.aht2 = Number(aht2);
-        parametrosTemplado.dht2 = Number(dht2);
-        parametrosTemplado.avt2 = Number(avt2);
-        parametrosTemplado.vt = Number(vt);
-
-        resultadoGamaTemplado();
-
-        var gama = parametrosTemplado.gama;
-        var vano = parametrosTemplado.vano;
-        var vm = parametrosTemplado.vm;
-        var ctgf = parametrosTemplado.ctgf;
-        $("#gama").text(gama);
-        $("#vano").text(vano);
-        $("#vm").val(vm);
-        $("#ctgf").val(ctgf);
-
-        $("#calculoTemplado").addClass("hide");
-        $("#resultadoTemplado").removeClass("hide");
-        $("#temperaturaTemplado").removeClass("hide");
-
-        scrollA('resultadoTemplado');
-        guardarSesion();
+    limpiarError();
+    var ids = ["cest", "ap1", "ap2", "act1", "dht1", "avt1", "aht2", "dht2", "avt2", "vt"];
+    if (!camposValidos(ids, { act1: [0, 400] })) {
+        return false;
     }
+    parametrosTemplado.ce = Number($("#cest").val());
+    parametrosTemplado.hp1 = Number($("#ap1").val());
+    parametrosTemplado.hp2 = Number($("#ap2").val());
+    parametrosTemplado.aht1 = Number($("#act1").val());
+    parametrosTemplado.dht1 = Number($("#dht1").val());
+    parametrosTemplado.avt1 = Number($("#avt1").val());
+    parametrosTemplado.aht2 = Number($("#aht2").val());
+    parametrosTemplado.dht2 = Number($("#dht2").val());
+    parametrosTemplado.avt2 = Number($("#avt2").val());
+    parametrosTemplado.vt = Number($("#vt").val());
+
+    resultadoGamaTemplado();
+
+    $("#gama").text(parametrosTemplado.gama);
+    $("#vano").text(parametrosTemplado.vano);
+    $("#vm").val(parametrosTemplado.vm);
+    $("#ctgf").val(parametrosTemplado.ctgf);
+
+    $("#calculoTemplado").addClass("hide");
+    $("#resultadoTemplado").removeClass("hide");
+    $("#temperaturaTemplado").removeClass("hide");
+
+    scrollA('resultadoTemplado');
+    guardarSesion();
 }
 
 function continuarTemplado() {
-    var dht1 = $("#dht1").val();
-    var dht2 = $("#dht2").val();
-    var gama = $("#gama").text();
-    var vano = $("#vano").text();
-    var vm = $("#vm").val();
-    var ctgf = $("#ctgf").val();
-    var vt = $("#vt").val();
-
-    var aw = $("#temperaturaInicio").val();
-    var ax = $("#temperaturaTermino").val();
-    var bc = $("#flechaInicio").val();
-    var bd = $("#flechaTermino").val();
-    var ba = $("#temperaturaReal").val();
-    var crp = $("#creep").val();
-
-    if (aw != undefined && aw != '' 
-        && ax != undefined && ax != '' 
-        && bc != undefined && bc != '' 
-        && bd != undefined && bd != '' 
-        && ba != undefined && ba != '' 
-        && crp != undefined && crp != '') {
-
-        /*var objeto = '{"aw":' + aw + ', "ax":' + ax + ', "bc": ' + bc + ', "bd":' + bd + ', "ba":' + ba + ', "crp":' + crp
-            + ', "dht1":' + dht1 + ', "dht2":' + dht2 + ', "gama":' + gama + ', "vano":' + vano + ', "vm":' + vm 
-            + ', "ctgf":' + ctgf + ', "vt":' + vt + '}';
-
-        var respuesta = Android.continuarTemplado(objeto);
-        var json = JSON.parse(respuesta);*/
-
-        parametrosTemplado.aw = Number(aw);
-        parametrosTemplado.ax = Number(ax);
-        parametrosTemplado.bc = Number(bc);
-        parametrosTemplado.bd = Number(bd);
-        parametrosTemplado.ba = Number(ba);
-        parametrosTemplado.crp = Number(crp);
-
-        resultadoTempladoCorregido();
-
-
-        var bb = parametrosTemplado.bb;
-        var azc = parametrosTemplado.azc;
-        var fcr = parametrosTemplado.fcr;
-        var avcr = parametrosTemplado.avcr;
-        var dh2f = parametrosTemplado.dh2f;
-
-        $("#resultadoTemperatura").text(bb);
-        $("#resultadoCatenaria").text(azc);
-        $("#resultadoFlecha").text(fcr);
-        $("#resultadoAngulo").text(avcr);
-        $("#dh2f").val(dh2f);
-
-        //RESULTADO CALCULAR TEMPLADO
-        $("#resultadoTemplado").addClass("hide");
-        $("#temperaturaTemplado").addClass("hide");
-
-        
-        $("#corrigeTemplado").removeClass("hide");
-        $("#resultadoTemperaturaTrabajo").removeClass("hide");
-
-        scrollA('corrigeTemplado');
-        guardarSesion();
-
+    limpiarError();
+    var ids = ["temperaturaInicio", "temperaturaTermino", "flechaInicio", "flechaTermino", "temperaturaReal", "creep"];
+    if (!camposValidos(ids)) {
+        return false;
     }
+    parametrosTemplado.aw = Number($("#temperaturaInicio").val());
+    parametrosTemplado.ax = Number($("#temperaturaTermino").val());
+    parametrosTemplado.bc = Number($("#flechaInicio").val());
+    parametrosTemplado.bd = Number($("#flechaTermino").val());
+    parametrosTemplado.ba = Number($("#temperaturaReal").val());
+    parametrosTemplado.crp = Number($("#creep").val());
+
+    resultadoTempladoCorregido();
+
+    $("#resultadoTemperatura").text(parametrosTemplado.bb);
+    $("#resultadoCatenaria").text(parametrosTemplado.azc);
+    $("#resultadoFlecha").text(parametrosTemplado.fcr);
+    $("#resultadoAngulo").text(parametrosTemplado.avcr);
+    $("#dh2f").val(parametrosTemplado.dh2f);
+
+    $("#resultadoTemplado").addClass("hide");
+    $("#temperaturaTemplado").addClass("hide");
+    $("#corrigeTemplado").removeClass("hide");
+    $("#resultadoTemperaturaTrabajo").removeClass("hide");
+
+    scrollA('corrigeTemplado');
+    guardarSesion();
 }
 
 function siCorrigeTemplado() {
@@ -428,85 +329,50 @@ function noCambioTemperatura() {
 }
 
 function corregirTemplado() {
-    var angr = $("#angr").val();
-    var avcr = $("#resultadoAngulo").text();
-    var fcr = $("#resultadoFlecha").text();
-    var dh2f = $("#dh2f").val();
-
-    if (angr != undefined && angr != '' 
-        && avcr != undefined && avcr != '' 
-        && fcr != undefined && fcr != '' 
-        && dh2f != undefined && dh2f != '' ) {
-
-        /*var objeto = '{"angr":' + angr + ', "avcr":' + avcr + ', "fcr":' + fcr + ', "dh2f":' + dh2f + '}';
-
-        var respuesta = Android.corregirTemplado(objeto);
-        var json = JSON.parse(respuesta);*/
-
-        parametrosTemplado.angr = Number(angr);
-        parametrosTemplado.avcr = Number(avcr);
-        parametrosTemplado.fcr = Number(fcr);
-        parametrosTemplado.dh2f = Number(dh2f);
-
-        resultadoTempladoCambioTemperatura();
-
-        var corr = parametrosTemplado.corr;
-        var tpf = parametrosTemplado.tpf;
-
-        $("#resultadoCorreccion").text(corr);
-        $("#resultadoPorcentaje").text(tpf);
-
-        $("#resultadoTemperaturaTrabajo").addClass("hide");
-        $("#corrigeTemplado").addClass("hide");
-
-        $("#resultadoCorreccionTemplado").removeClass("hide");
-        $("#cambioTemperatura").removeClass("hide");
-
-        $("#corrige_titulo").removeClass("hide");
-        $("#corrige_botones").removeClass("hide");
-        $("#corrige_angr").addClass("hide");
-        $("#corregir_accion").addClass("hide");
-
-        guardarSesion();
+    limpiarError();
+    if (!camposValidos(["angr"], { angr: [0, 400] })) {
+        return false;
     }
+    parametrosTemplado.angr = Number($("#angr").val());
+
+    resultadoTempladoCambioTemperatura();
+
+    $("#resultadoCorreccion").text(parametrosTemplado.corr);
+    $("#resultadoPorcentaje").text(parametrosTemplado.tpf);
+
+    $("#resultadoTemperaturaTrabajo").addClass("hide");
+    $("#corrigeTemplado").addClass("hide");
+    $("#resultadoCorreccionTemplado").removeClass("hide");
+    $("#cambioTemperatura").removeClass("hide");
+    $("#corrige_titulo").removeClass("hide");
+    $("#corrige_botones").removeClass("hide");
+    $("#corrige_angr").addClass("hide");
+    $("#corregir_accion").addClass("hide");
+
+    guardarSesion();
 }
 
 function calculoTunel() {
-    var n1 = $("#n1").val();
-    var e1 = $("#e1").val();
-    var az1 = $("#az1").val();
-    var k1 = $("#k1").val();
-    var n = $("#n").val();
-    var e = $("#e").val();
-
-    if (n1 != undefined && n1 != '' 
-        && e1 != undefined && e1 != '' 
-        && az1 != undefined && az1 != '' 
-        && k1 != undefined && k1 != '' 
-        && n != undefined && n != '' 
-        && e != undefined && e != '' ) {
-
-        /*var objeto = '{"n1":' + n1 + ', "e1":' + e1 + ', "az1":' + az1 + ', "k1":' + k1 + ', "n":' + n + ', "e":' + e + '}' ;
-        var respuesta = Android.calculoTunel(objeto);
-        var json = JSON.parse(respuesta);*/
-
-        parametrosTunelInterCloto.n1 = Number(n1);
-        parametrosTunelInterCloto.e1 = Number(e1);
-        parametrosTunelInterCloto.az1 = Number(az1);
-        parametrosTunelInterCloto.k1 = Number(k1);
-        parametrosTunelInterCloto.n = Number(n);
-        parametrosTunelInterCloto.e = Number(e);
-
-
-        resultadoTunelInterCloto();
-
-        var k = parametrosTunelInterCloto.k;
-        var d = parametrosTunelInterCloto.d;
-
-        $("#resultadoKM").text(k);
-        $("#resultadoDist").text(d);
-        guardarSesion();
+    limpiarError();
+    if (!camposValidos(["n1", "e1", "az1", "k1", "n", "e"], { az1: [0, 400] })) {
+        return false;
     }
+    if (Number($("#n1").val()) === Number($("#n").val()) && Number($("#e1").val()) === Number($("#e").val())) {
+        mostrarError('El punto de partida y el punto a calcular deben ser distintos.');
+        return false;
+    }
+    parametrosTunelInterCloto.n1 = Number($("#n1").val());
+    parametrosTunelInterCloto.e1 = Number($("#e1").val());
+    parametrosTunelInterCloto.az1 = Number($("#az1").val());
+    parametrosTunelInterCloto.k1 = Number($("#k1").val());
+    parametrosTunelInterCloto.n = Number($("#n").val());
+    parametrosTunelInterCloto.e = Number($("#e").val());
+
+    resultadoTunelInterCloto();
+
+    $("#resultadoKM").text(parametrosTunelInterCloto.k);
+    $("#resultadoDist").text(parametrosTunelInterCloto.d);
+    guardarSesion();
 }
 
 
@@ -542,13 +408,10 @@ function resultadoAzimut() {
 
      var azimut = round(m, 4);
      var distancia = round(l, 3);
-     parametrosAzimut.azimut = azimut;
-     parametrosAzimut.distancia = distancia;
-     $("#pantalla").val("");
-     var resultado = "Az.P1-P2: " + azimut + "\n";
-     resultado += "Distancia: " + distancia;
-     $("#pantalla").val(resultado);
+      parametrosAzimut.azimut = azimut;
+      parametrosAzimut.distancia = distancia;
 }
+
 
 function resultadoInterseccionDeRecta() {
     var a1 = 0;
@@ -597,7 +460,7 @@ function resultadoInterseccionDeRecta() {
         parametrosInterseccionRecta.este = (round(e, 4));
         parametrosInterseccionRecta.norte = (round(n, 4));
         parametrosInterseccionRecta.diferenciaPunto1 = (round(d1, 4));
-        parametrosInterseccionRecta.difirenciaPunto2 = (round(d2, 4));  
+        parametrosInterseccionRecta.diferenciaPunto2 = (round(d2, 4));  
     }
 
 }
@@ -611,14 +474,12 @@ function resultadoTunelInterCloto() {
     var k1 = parametrosTunelInterCloto.k1;
 
     var x = Math.hypot((e - e1), (n - n1));
-    var x2 = x;
     x = round(x, 3);
-    var y = ((e - e1) / x2);
 
     var distanciaY = n - n1;
     var distanciaX = e - e1;
 
-    y = convertirSexagesimalACentesimal(toDegree(Math.atan(distanciaY/distanciaX)));
+    var y = convertirSexagesimalACentesimal(toDegree(Math.atan(distanciaY/distanciaX)));
     y = round(y, 4);
 
     var a2 = 100 - y - az1;
@@ -684,8 +545,6 @@ function resultadoTempladoCorregido() {
 
     var beta = Math.acos((Math.pow(parametrosTemplado.dht2, 2) + Math.pow(parametrosTemplado.vano, 2) - Math.pow(parametrosTemplado.dht1,2))/(2 * parametrosTemplado.dht2 * parametrosTemplado.vano));
     var alfa = Math.acos((Math.pow(parametrosTemplado.dht1, 2) + Math.pow(parametrosTemplado.vano, 2) - Math.pow(parametrosTemplado.dht2,2))/(2 * parametrosTemplado.dht1 * parametrosTemplado.vano));
-    var check = alfa + beta + parametrosTemplado.gama;
-
     var dh2f = Math.sqrt(Math.pow(parametrosTemplado.vm, 2) + Math.pow(parametrosTemplado.dht1, 2) - 2 * parametrosTemplado.vm * parametrosTemplado.dht1 * Math.cos(alfa));
     var delta = convertirSexagesimalACentesimal(toDegree(Math.acos((Math.pow(parametrosTemplado.dht1, 2) + Math.pow(dh2f, 2) - Math.pow(parametrosTemplado.vm, 2))/(2* parametrosTemplado.dht1 * dh2f))));
 
@@ -729,7 +588,8 @@ function toDegree(radian) {
 }
 
 function round(value, decimals) {
-    return Number(Math.round(value+'e'+decimals)+'e-'+decimals);
+    var factor = Math.pow(10, decimals);
+    return Math.round(value * factor) / factor;
 }
 
 function convertirSexagesimalACentesimal(angulo) {
@@ -848,7 +708,7 @@ function setFormularioRecta() {
     $("#resultadoN").text(parametrosInterseccionRecta.norte);
     $("#resultadoE").text(parametrosInterseccionRecta.este);
     $("#resultadoD1").text(parametrosInterseccionRecta.diferenciaPunto1);
-    $("#resultadoD2").text(parametrosInterseccionRecta.difirenciaPunto2);
+    $("#resultadoD2").text(parametrosInterseccionRecta.diferenciaPunto2);
     $("#resultadoMensaje").text(parametrosInterseccionRecta.mensaje);
 }
 

@@ -1,4 +1,43 @@
-/*====================*/
-/*===      P7      ===*/
-/*====================*/
-Los distintos programas de topografia
+P7 - Topografía
+================
+
+Calculadoras web de topografía: azimut y distancia, coordenadas de un punto,
+intersección de rectas, templado de catenaria, túnel inter cloto e intérprete
+BASIC fx-880P.
+
+Ejecución
+---------
+
+No hay procesos de compilación ni dependencias npm. Desde la raíz del repositorio:
+
+    python -m http.server 8000
+
+Luego abrir http://localhost:8000/ (el service worker requiere servir por HTTP,
+no abrir los archivos con file://). Para publicar, basta subir el contenido a
+GitHub Pages.
+
+Herramientas
+------------
+
+- Azimut y Distancia: azimut P1-P2 y distancia a partir de dos puntos.
+- Coordenada de un punto: norte, este y cota opcional desde una estación.
+- Intersección de Rectas: punto de intersección y distancias a los puntos dados.
+- Templado: gama, vano, catenaria, flecha corregida y corrección por temperatura.
+- Túnel Inter Cloto: progresiva (KM) y distancia al eje de un punto.
+- BASIC fx-880P: intérprete de BASIC estilo Casio para programas de topografía.
+
+Unidades
+--------
+
+- Coordenadas, distancias, cotas y flechas: metros.
+- Azimuts y ángulos horizontales/verticales: grados centesimales (0 a 400).
+- Temperaturas: grados Celsius.
+- Progresivas (PK y KM): metros.
+
+Persistencia y modo offline
+---------------------------
+
+Los valores de cada calculadora se guardan en localStorage con las claves
+p7.azimut, p7.coordenada, p7.recta, p7.templado y p7.tunel. El service worker
+(serviceWorker.js, caché P7-V8) permite usar la aplicación sin conexión; al
+cambiar archivos cacheados, incrementar la versión de la caché.

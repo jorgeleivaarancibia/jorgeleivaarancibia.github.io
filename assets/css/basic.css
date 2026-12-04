@@ -1,0 +1,121 @@
+:root {
+	--page-bg: #f7f7f7;
+	--page-fg: #17232b;
+	--page-pan: #fff;
+	--page-bd: #d3dde3;
+	--accent: #0d6e8b;
+	--accent-fg: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		--page-bg: #111820;
+		--page-fg: #e7eef2;
+		--page-pan: #1b252e;
+		--page-bd: #33434f;
+		--accent: #6f9bd6;
+		--accent-fg: #0b1116;
+	}
+}
+
+:root[data-theme="dark"] {
+	--page-bg: #111820;
+	--page-fg: #e7eef2;
+	--page-pan: #1b252e;
+	--page-bd: #33434f;
+	--accent: #6f9bd6;
+	--accent-fg: #0b1116;
+}
+
+html,
+body {
+	margin: 0;
+	background: var(--page-bg);
+	color: var(--page-fg);
+	font: 15px/1.5 "Segoe UI", system-ui, sans-serif;
+}
+
+main {
+	max-width: 980px;
+	margin: 0 auto;
+	padding: 76px clamp(14px, 4vw, 28px) 48px;
+}
+
+h1 {
+	display: inline-block;
+	font: 300 1.2em/1.5 "Raleway", Arial, Helvetica, sans-serif;
+	letter-spacing: 0.09em;
+	text-transform: uppercase;
+	color: #555;
+	padding-bottom: 0.4em;
+	border-bottom: 4px double #ddd;
+	margin: 0 0 1em;
+}
+
+p.s {
+	margin: 0 0 18px;
+	opacity: 0.75;
+}
+
+.g {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 16px;
+}
+
+@media (max-width: 760px) {
+	.g {
+		grid-template-columns: 1fr;
+	}
+}
+
+.p {
+	background: var(--page-pan);
+	border: 1px solid var(--page-bd);
+	border-radius: 8px;
+	padding: 12px;
+	box-shadow: 0 2px 8px rgba(13, 32, 45, 0.06);
+}
+
+label {
+	font-weight: 600;
+	display: block;
+	margin-bottom: 6px;
+}
+
+.r {
+	display: flex;
+	gap: 8px;
+	margin-top: 8px;
+	flex-wrap: wrap;
+}
+
+button {
+	font: 600 14px "Segoe UI", system-ui, sans-serif;
+	background: var(--accent);
+	color: var(--accent-fg);
+	border: 0;
+	border-radius: 5px;
+	padding: 8px 14px;
+	cursor: pointer;
+}
+
+button.o {
+	background: transparent;
+	color: var(--page-fg);
+	border: 1px solid var(--page-bd);
+}
+
+button:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+
+details {
+	margin-top: 16px;
+	font-size: 14px;
+}
+
+code {
+	font-family: ui-monospace, Consolas, monospace;
+}
